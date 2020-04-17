@@ -8,7 +8,7 @@ Here's a quick summary of the problems in *msgraph-sdk-java* that are solved by 
 * The domain objects could have been immutable (for the well-known advantages). Domain objects in *odata-client-msgraph* are immutable.
 * No support is available for a **beta client** because of the lack of flexibility in the design of the generator and the client (*odata-client* generates from any odata metadata service (not all features supported of course) and so only a small amount of extra work was required to support the beta endpoint as well (*odata-client-msgraph-beta*)).
 * **Overuse of interfaces** in *odata-client-msgraph*. Twice as many classes as there should be and terrible to follow. The notion of supporting custom sub-classes of existing classes to enable addition of new functionality could be replaced by keeping the library up to date with the latest API.
-* **`EntitySet`s not supported** so some paths not available
+* **`EntitySet`** not supported so some paths not available
 * **Templating in the generator** (LINK here) gets in the way of type-safe code reuse and makes dev much slower. Development is way faster without it. Of course the generator used by *msgraph-sdk-java* does have to support many languages so there was a tradeoff here that they pay a dear price for. In my opinion the generated code should have been made really good in all aspects in one language before going down the templating route.
 * **Authentication** should be much easier, should support concurrency
 * **Standard metadata options** should not require String parameters. For example there should be a `.metadataFull()` method rather than the hard to discover `.metadata("full")`
