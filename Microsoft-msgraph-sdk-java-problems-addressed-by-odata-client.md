@@ -2,17 +2,20 @@ As mentioned in this project README.md I found progress very slow in the develop
 
 Here's a quick summary of the problems in *msgraph-sdk-java* that are solved by *odata-client-msgraph*:
 
-* inheritance is not modelled in the generated code in *msgraph-sdk-java* so to get an `Attachment` as an `ItemAttachment` requires an extra call to the api. With *odata-client-msgraph* you just cast the returned object.
-* patch of an object requires reload with just changing field mentioned in `.select` option or nulling of other fields (how do you null a field in a patch!). With *odata-client-msgraph*: `object.withName("fred").patch()`
-* All domain objects in `msgraph-sdk-java` API are mutable and offer field access (no setters or getters). The clunkiness of `patch` is a consequence (you can't use immutability to record what has changed exactly). 
+* **inheritance** is not modelled in the generated code in *msgraph-sdk-java* so to get an `Attachment` as an `ItemAttachment` requires an extra call to the api. With *odata-client-msgraph* you just cast the returned object.
+* **patch** of an object **requires reload** with just changing field mentioned in `.select` option or nulling of other fields (how do you null a field in a patch!). With *odata-client-msgraph*: `object.withName("fred").patch()`
+* All domain objects in `msgraph-sdk-java` API are **mutable** and offer **field access only** (no setters or getters). The clunkiness of `patch` is a consequence (you can't use immutability to record what has changed exactly). 
 * The domain objects could have been immutable (for the well-known advantages). Domain objects in *odata-client-msgraph* are immutable.
-* No support is available for a beta client because of the lack of flexibility in the design of the generator and the client (*odata-client* generates from any odata metadata service (not all features supported of course) and so only a small amount of extra work was required to support the beta endpoint as well (*odata-client-msgraph-beta*).
-* Overuse of interfaces in *odata-client-msgraph*. Twice as many classes as there should be and terrible to understand. The notion of supporting custom sub-classes of existing classes to enable addition of new functionality could be replaced by keeping the library up to date with the latest API.
+* No support is available for a **beta client** because of the lack of flexibility in the design of the generator and the client (*odata-client* generates from any odata metadata service (not all features supported of course) and so only a small amount of extra work was required to support the beta endpoint as well (*odata-client-msgraph-beta*)).
+* **Overuse of interfaces** in *odata-client-msgraph*. Twice as many classes as there should be and terrible to follow. The notion of supporting custom sub-classes of existing classes to enable addition of new functionality could be replaced by keeping the library up to date with the latest API.
 * `EntitySet`s not supported so some paths not available
+
 * Templating in the generator (LINK here) gets in the way of type-safe code reuse and makes dev much slower. Development is way faster without it. Of course the generator used by *msgraph-sdk-java* does have to support many languages so there was a tradeoff here that they pay a dear price for. In my opinion the generated code should have been made really good in all aspects in one language before going down the templating route.
 * Authentication should be much easier, should support concurrency
 * Standard metadata options should not require String parameters. For example there should be a `.metadataFull()` method rather than the hard to discover `.metadata("full")`
 * The generated code should use modern `java.util.time` classes
 * Null checks should be present when non-null defined by the service metadata
 * OData metadata enumerations should be represented as java enums but are Strings!
+* Generated domain classes have a lot of unused imports. Browsing code with star imports is a horrible expericnce (unless you are using an IDE which is not all the time).
+* *odata-client-msgraph* is half the size of the *msgraph-sdk-java* jar because of better efficiency
 
