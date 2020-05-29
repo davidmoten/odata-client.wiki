@@ -19,4 +19,4 @@ Below is a quick summary of the problems in *msgraph-sdk-java* that are solved b
 * Generated domain classes have a lot of **unused imports**. Browsing code with star imports is a horrible expericnce (unless you are using an IDE which is not all the time).
 * *odata-client-msgraph* is half the **size** of the *msgraph-sdk-java* jar because of cleaner design
 * use of **unit testing** is woeful in *msgraph-sdk-java*. Every interaction with the api can be thought of as an HTTP verb, json or bytes payload, request headers, response payload and response headers. This can be unit tested using a special testing http client implementation to get coverage of the varying types of interaction (GET, PUT, POST, PATCH, streams, returning typed objects, etc.) but no testing of this kind exists.
-* Release of *msgraph-sdk-java* are infrequent despite very frequent updates to the service metadata
+* Releases of *msgraph-sdk-java* are infrequent despite very frequent updates to the service metadata. This is a trivial process for *odata-client-msgraph* and releases are made with a single command line.
