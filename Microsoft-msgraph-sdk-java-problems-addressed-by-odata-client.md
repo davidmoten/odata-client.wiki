@@ -15,6 +15,7 @@ Below is a quick summary of the problems in *msgraph-sdk-java* that are solved b
 * **Standard metadata options** should not require String parameters. For example there should be a `.metadataFull()` method rather than the hard to discover `.metadata("full")`
 * The generated code should use modern **`java.util.time`** classes
 * **Null checks** should be present when non-null defined by the service metadata
+* **memory use** is higher that it should be because every object created by deserialization retains the JSON it was deserialized from. 
 * OData metadata enumerations should be represented as **java enums** but are Strings!
 * Generated domain classes have a lot of **unused imports**. Browsing code with star imports is a horrible experience (unless you are using an IDE which is not all the time).
 * *odata-client-msgraph* is half the **size** of the *msgraph-sdk-java* jar because of cleaner design
