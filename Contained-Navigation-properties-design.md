@@ -8,6 +8,7 @@ MsGraph v1.0 `message.attachments` is defined in msgraph metadata like this:
 <EntityType Name="message" BaseType="graph.outlookItem" OpenType="true" HasStream="true">
     ...
     <NavigationProperty Name="attachments" Type="Collection(graph.attachment)" ContainsTarget="true"/>
+    <NavigationProperty Name="singleValueExtendedProperties" Type="Collection(graph.singleValueLegacyExtendedProperty)" ContainsTarget="true"/>
     ...
 </EntityType>
 ```
