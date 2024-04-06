@@ -2,7 +2,7 @@ Relating to issue #426:
 
 ## Design
 
-message.attachments is defined in msgraph metadata like this:
+MsGraph v1.0 `message.attachments` is defined in msgraph metadata like this:
 
 ```xml
 <EntityType Name="message" BaseType="graph.outlookItem" OpenType="true" HasStream="true">
