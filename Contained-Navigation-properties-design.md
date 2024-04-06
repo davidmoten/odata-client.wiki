@@ -15,11 +15,11 @@ MsGraph v1.0 `message.attachments` is defined in msgraph metadata like this:
 
 At the moment we have a method like `AttachmentCollectionRequest getAttachments()` in `Message` class (MsGraph). It returns a paged collection. `attachments` is not a field in the class. This method works fine for retrieving attachments and for creating new ones (via `AttachmentCollectionRequest.post(attachment)`).
 
-However, for efficiency reasons we would also like for `attachments` to be a field in the class so that if a Message is retrieved with `$expand=attachments` query parameter then attachments will come back inside the message json, just one call needed.
+However, for efficiency reasons we would also like for `attachments` to be accessible from the Message object so that if a Message is retrieved with `$expand=attachments` query parameter then attachments will come back inside the message json, just one call needed.
 
 Let's list our use cases:
 
-* using `$expand=attachments` when retrieving Message should bring all attachments across also in the one response. `getAttachments` will return an `AttachmentCollectionRequest` that reuses the locally stored attachments. 
+* using `$expand=attachments` when retrieving Message should bring all attachments across also in the one response. `getAttachments` will return an `AttachmentCollectionRequest` that reuses the locally stored attachments (one page with all results returned). 
 * when not using `$expand`:
   * `getAttachments` should retrieve the attachments on-demand, paged. Results will not be cached, calling `getAttachments` again will make another request
 
