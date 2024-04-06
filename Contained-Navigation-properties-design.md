@@ -13,7 +13,7 @@ MsGraph v1.0 `message.attachments` is defined in msgraph metadata like this:
 </EntityType>
 ```
 
-At the moment we have a method like `AttachmentCollectionRequest getAttachments()` in `Message` class (MsGraph). It returns a paged collection. `attachments` is not a field in the class. This method works for retrieving attachments and for creating new ones (via `AttachmentCollectionRequest.post(attachment)`).
+At the moment we have a method like `AttachmentCollectionRequest getAttachments()` in `Message` class (MsGraph). It returns a paged collection. `attachments` is not a field in the class. This method works fine for retrieving attachments and for creating new ones (via `AttachmentCollectionRequest.post(attachment)`).
 
 However, for efficiency reasons we would also like for `attachments` to be a field in the class so that if a Message is retrieved with `$expand=attachments` query parameter then attachments will come back inside the message json, just one call needed.
 
