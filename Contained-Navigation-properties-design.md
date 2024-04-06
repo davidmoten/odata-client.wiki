@@ -1,6 +1,6 @@
-Relating to issue #426:
+Relating to [issue](https://github.com/davidmoten/odata-client/issues/426):
 
-## Requirement
+## Requirements
 
 MsGraph v1.0 `message.attachments` is defined in msgraph metadata like this:
 
