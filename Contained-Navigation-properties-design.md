@@ -32,6 +32,6 @@ How will we know that a Message has been populated via `$expand=attachments`? Su
 Something to ponder, if `$expand=attachments` is used and `getAttachments().post(attachment)` is called should the return of that `post` also use the `$expand=attachments` query parameter or should it be configurable in the `post` call? 
 
 ## Plan
-* add contained navigational properties as fully-fledged fields having `with*` mutators, getters, builder setter methods
+* add contained navigational properties as fully-fledged (non-mandatory) fields having `with*` mutators, getters, builder setter methods
 * getter for such properties will retain current signature but if field is null will make a network call to bring back the desired response (the field will remain null). If not null then response will wrap the field value.
 
