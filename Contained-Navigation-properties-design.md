@@ -24,3 +24,5 @@ Let's list our use cases:
 
 How will we know that a Message has been populated via `$expand=attachments`? Suggestion is that the field `attachments` is null if hasn't been expanded. If expanded and empty will be an empty list, otherwise a non-empty list.
 
+Something to ponder, if `$expand=attachments` is used and `getAttachments().post(attachment)` is called should the return of that `post` also use the `$expand=attachments` query parameter or should it be configurable in the `post` call? 
+
