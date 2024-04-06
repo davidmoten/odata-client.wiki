@@ -14,4 +14,13 @@ message.attachments is defined in msgraph metadata like this:
 
 At the moment we have a method like `AttachmentCollectionRequest getAttachments()` in `Message` class (MsGraph). It returns a paged collection. `attachments` is not a field in the class. This method works for retrieving attachments and for creating new ones (via `AttachmentCollectionRequest.post(attachment)`).
 
-However, for efficiency reasons we would also like for `attachments
+However, for efficiency reasons we would also like for `attachments` to be a field in the class so that if a Message is retrieved with `$expand=attachments` query parameter then attachments will come back inside the message json, just one call needed.
+
+Let's list our use cases:
+
+* using `$expand=attachments` when retrieving Message should bring all attachments across also in the one response. `getAttachments` will return an `AttachmentCollectionRequest` that reuses the locally stored attachments. 
+* when not using `$expand`:
+  * `getAttachments` should retrieve the attachments on-demand, paged. Results will not be cached, calling `getAttachments` again will make another request
+
+How will we know that a Message has been populated via `$expand=attachments`? Suggestion is that the field `attachments` is null if hasn't been expanded. If expanded and empty will be an empty list, otherwise a non-empty list.
+
