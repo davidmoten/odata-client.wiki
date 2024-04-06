@@ -1,6 +1,6 @@
 Relating to issue #426:
 
-## Design
+## Requirement
 
 MsGraph v1.0 `message.attachments` is defined in msgraph metadata like this:
 
@@ -21,6 +21,8 @@ Let's list our use cases:
 * using `$expand=attachments` when retrieving Message should bring all attachments across also in the one response. `getAttachments` will return an `AttachmentCollectionRequest` that reuses the locally stored attachments. 
 * when not using `$expand`:
   * `getAttachments` should retrieve the attachments on-demand, paged. Results will not be cached, calling `getAttachments` again will make another request
+
+## Design
 
 How will we know that a Message has been populated via `$expand=attachments`? Suggestion is that the field `attachments` is null if hasn't been expanded. If expanded and empty will be an empty list, otherwise a non-empty list.
 
